@@ -227,14 +227,14 @@
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
-    const officialLink = 'https://play.google.com/store/apps/details?id=com.naviapp';
+    const defaultReferralLink = 'https://r.navi.com/8SnObB';
     const linkInput = document.getElementById('referralLink');
     const toast = document.getElementById('toast');
     const saved = localStorage.getItem('naviReferralLink');
     if (saved) linkInput.value = saved;
     const showToast = (text) => { toast.textContent = text; toast.classList.add('show'); clearTimeout(window.toastTimer); window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2600); };
-    const getLink = () => linkInput.value.trim() || officialLink;
-    const saveLink = () => { const value = linkInput.value.trim(); if (value && !/^https?:\/\//i.test(value)) { showToast('Valid https:// referral link paste करें।'); return; } if (value) localStorage.setItem('naviReferralLink', value); else { linkInput.value = officialLink; localStorage.removeItem('naviReferralLink'); } showToast('Referral link save हो गया।'); };
+    const getLink = () => linkInput.value.trim() || defaultReferralLink;
+    const saveLink = () => { const value = linkInput.value.trim(); if (value && !/^https?:\/\//i.test(value)) { showToast('Valid https:// referral link paste करें।'); return; } if (value) localStorage.setItem('naviReferralLink', value); else { linkInput.value = defaultReferralLink; localStorage.removeItem('naviReferralLink'); } showToast('Referral link save हो गया।'); };
     const copyLink = async () => { try { await navigator.clipboard.writeText(getLink()); showToast('Referral link copy हो गया।'); } catch { showToast('Copy unavailable — link manually copy करें।'); } };
     const shareLink = async () => { const url = getLink(); if (navigator.share) { try { await navigator.share({title:'Navi Refer & Earn',text:'Navi app यहाँ से download करो:',url}); } catch {} } else { window.open('https://wa.me/?text=' + encodeURIComponent('Navi app यहाँ से download करो: ' + url), '_blank', 'noopener'); } };
     document.getElementById('saveLink').addEventListener('click', saveLink);
