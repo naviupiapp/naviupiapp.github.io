@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#25002d" />
-  <meta name="description" content="Navi rewards और referral preview — official Navi app में login और download करने के लिए।" />
-  <title>Navi Rewards | Refer & Earn</title>
+  <meta name="description" content="Navi app download करें, official app में login करें और referral rewards check करें।" />
+  <title>Navi App Download | Refer & Earn</title>
   <style>
     :root { --purple-950:#20002a; --purple-900:#290034; --purple-800:#430052; --purple-700:#6d1c81; --mint:#1af0a8; --mint-2:#80ffd3; --gold:#ffc20d; --gold-2:#fff09a; --ink:#17121c; --muted:#6d6571; --soft:#f6f0f8; --line:#e7e0e8; --green:#19aa55; }
     * { box-sizing:border-box; }
@@ -27,6 +27,7 @@
     .back-link { display:inline-flex; align-items:center; gap:10px; border:0; color:#fff; background:transparent; font-size:16px; }
     .back-link span { font-family:system-ui,sans-serif; font-size:34px; line-height:.5; }
     .help-link { border:0; color:#fff; background:transparent; font-size:16px; font-weight:900; }
+    .download-pill { padding:8px 12px; border:1px solid rgba(26,240,168,.65); border-radius:999px; color:var(--mint); background:rgba(26,240,168,.08); font-size:12px; font-weight:900; }
     .hero-panel { position:relative; min-height:370px; padding:22px 22px 35px; color:#fff; overflow:hidden; background:radial-gradient(ellipse at 50% 90%,#8d2ea1 0,transparent 46%),linear-gradient(180deg,#2b0036 0%,#540866 72%,#6c147d 100%); }
     .hero-panel::before { content:""; position:absolute; inset:0; opacity:.42; background:repeating-linear-gradient(135deg,transparent 0 38px,rgba(255,255,255,.045) 39px 40px),radial-gradient(ellipse at 35% 30%,transparent 0 24%,rgba(127,34,152,.6) 25% 26%,transparent 27%); pointer-events:none; }
     .hero-panel::after { content:""; position:absolute; right:-75px; bottom:-110px; width:320px; height:210px; border:2px solid rgba(209,75,233,.34); border-radius:50%; transform:rotate(-8deg); box-shadow:0 0 0 26px rgba(209,75,233,.08),0 0 0 54px rgba(209,75,233,.05); }
@@ -36,6 +37,8 @@
     .hero-balance .sparkles { color:var(--mint); font-size:20px; letter-spacing:24px; }
     .hero-balance h1 { margin:0; color:var(--mint); font-family:system-ui,sans-serif; font-size:clamp(3.3rem,17vw,5.1rem); font-weight:900; letter-spacing:-.08em; line-height:.98; text-shadow:0 4px 0 rgba(8,103,70,.25); }
     .hero-balance p { margin:9px 0 0; color:rgba(255,255,255,.8); font-size:1.12rem; }
+    .download-now { display:inline-flex; align-items:center; justify-content:center; min-height:52px; margin-top:22px; padding:12px 22px; border-radius:11px; color:var(--purple-950); background:var(--mint); box-shadow:0 10px 26px rgba(26,240,168,.24); font-size:1rem; font-weight:900; }
+    .secure-small { margin:8px 0 0; color:rgba(255,255,255,.65); font-family:system-ui,sans-serif; font-size:11px; }
     .curve-cut { position:absolute; z-index:2; right:-3%; bottom:-1px; left:-3%; height:30px; border-top:4px solid #ad46c6; border-radius:50% 50% 0 0; background:var(--soft); }
     .rate-strip { position:relative; z-index:3; margin:-1px 16px 0; padding:12px 8px 17px; text-align:center; background:var(--soft); }
     .rate-strip strong { font-size:1.25rem; }
@@ -141,7 +144,7 @@
 <body>
   <main class="app-shell">
     <div class="device-top"><div class="device-time"><b>10:53</b><span class="device-appdot">◉</span><span class="device-appdot blue">▣</span></div><div class="island">◉)))</div><div class="device-signal"><span>5G+</span><span class="signal-bars">▂▅▇</span><span>5G</span><span class="signal-bars">▂▅▇</span><span class="battery">74</span></div></div>
-    <section class="hero-panel" id="home"><div class="top-nav"><a class="back-link" href="#home" aria-label="Back"><span>‹</span></a><a class="help-link" href="#help">HELP</a></div><div class="hero-balance"><div class="sparkles">✦　✦</div><h1>₹540</h1><p>Cashback earned on Navi</p></div><div class="curve-cut"></div></section>
+    <section class="hero-panel" id="home"><div class="top-nav"><a class="back-link" href="#home" aria-label="Back"><span>‹</span></a><a class="download-pill" href="https://play.google.com/store/apps/details?id=com.naviapp" target="_blank" rel="noopener">DOWNLOAD</a></div><div class="hero-balance"><div class="sparkles">✦　✦</div><h1>₹540</h1><p>Cashback earned on Navi</p><a class="download-now" href="https://play.google.com/store/apps/details?id=com.naviapp" target="_blank" rel="noopener">Navi app download करें</a><p class="secure-small">Official Google Play • Secure login in Navi app</p></div><div class="curve-cut"></div></section>
     <section class="rate-strip"><strong><span class="coin small">N</span> 100 = ₹1</strong><span class="cash-symbol">　▣</span><span> Get real cash</span></section>
     <section class="progress-card"><div class="progress-line"></div><div class="coin-total"><span class="coin">N</span><strong>787</strong><b>= ₹7.87</b></div><div class="cash-row"><div class="gift-box"><div class="gift">N</div></div><button class="get-cash" type="button" id="cashButton">Get ₹7 cash　›</button></div><p class="need-more">You need <span class="coin small">N</span> 213 more to get cash</p><p class="tiny-note">Preview balance — actual coins and cash eligibility Navi app में देखें।</p></section>
     <section class="festival" id="offers"><div class="festival-badge">MEGA<br /><span style="color:var(--mint)">CASHBACK</span></div><div class="live-pill">LIVE NOW</div><p class="festival-date">20 DEC 2026 – 3 JAN 2027</p><h2>Win <span>2X</span> cashback</h2><h3>Unlock up to ₹1,000</h3><div class="offer-dots"><div class="offer-dot"><div class="offer-ring">DEC<br /><b>22</b></div><span class="offer-coins"><span class="coin small">N</span>75</span></div><div class="offer-dot"><div class="offer-ring">DEC<br /><b>21</b></div><span class="offer-coins"><span class="coin small">N</span>50</span></div><div class="offer-dot"><div class="offer-ring">DEC<br /><b>20</b></div><span class="offer-coins"><span class="coin small">N</span>100</span></div><div class="offer-dot"><div class="offer-ring">DAILY<br /><b>50</b></div><span class="offer-coins"><span class="coin small">N</span>50–100</span></div></div><p class="tiny-note" style="color:rgba(255,255,255,.55);margin-top:28px">Campaign preview based on the supplied reference. Offers and dates may change in Navi.</p></section>
