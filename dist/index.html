@@ -254,8 +254,9 @@
     .login-box { max-width:300px; margin:15px auto 0; padding:11px 13px; border-radius:12px; font-size:.68rem; line-height:1.45; }
     .footer-note { padding:16px 22px 22px; font-size:.66rem; line-height:1.5; }
     .bottom-cta { padding:8px 12px calc(8px + env(safe-area-inset-bottom)); }
-    .bottom-cta a,.bottom-cta button { min-height:44px; border-radius:9px; font-size:.8rem; }
-    .bottom-cta button { font-size:1.15rem; }
+    .bottom-cta { grid-template-columns:minmax(0,1fr) 48px; gap:7px; }
+    .bottom-cta a,.bottom-cta button { display:flex; align-items:center; justify-content:center; min-height:42px; border:1px solid rgba(255,255,255,.1); border-radius:10px; background:linear-gradient(135deg,#350042,#5c146d); font-size:.74rem; font-weight:700; white-space:nowrap; }
+    .bottom-cta button { font-size:1.1rem; }
     .festival { min-height:0; padding:24px 16px 28px; }
     .festival-date { margin-top:25px; font-size:.7rem; letter-spacing:.09em; white-space:nowrap; }
     .festival h2 { margin-top:18px; font-size:2.35rem; line-height:1.02; }
@@ -295,7 +296,7 @@
     <section class="share-hero" id="share"><div class="share-topline"><div class="festival-badge">MEGA <span>CASHBACK</span></div><div class="share-badge">MORE REWARDS</div></div><h2 class="share-title">Share <span class="green">to Win</span> <span class="share-arrow">➤</span></h2><p class="win-up">Win up to</p><p class="win-amount"><span class="strike">₹180</span>₹360</p><p class="coins-friend"><span class="coin">N</span> 36,000 coins per friend</p><div class="level-row"><div class="level"><span class="level-label">Level 1</span><div class="plane">➤</div><p>Level<br />complete</p><small>1 friend</small></div><div class="level"><span class="level-label">Level 2</span><div class="plane">➤</div><p>Level<br />complete</p><small>2 friends</small></div><div class="level"><span class="level-label">Level 3</span><div class="plane">➤</div><p>Level<br />complete</p><small>3 friends</small></div><div class="level"><span class="level-label">4+ friends</span><div class="coin-pot">N</div><p>win up to<br /><b style="color:#fff;font-size:1.2rem">₹360</b></p><small>per friend</small></div></div><button class="know-more" type="button" id="knowMore">Know more　›</button><div class="social-proof">● 18.6 LAKH PEOPLE EARNED　<b>₹13.1 CRORE CASHBACK</b> ...</div></section>
     <section class="invite" id="invite"><h2 class="section-title">Invite your friends</h2><div class="invite-actions"><button class="share-button" id="shareButton" type="button">Share and Earn</button><button class="copy-button" id="copyButton" type="button" aria-label="Copy referral link">⧉</button></div><a class="terms" href="#terms">Terms and Conditions</a><div class="referral-field"><input id="referralLink" type="url" aria-label="Referral link" value="https://r.navi.com/8SnObB" /><button id="saveLink" type="button" aria-label="Save referral link">▣</button></div><div class="login-box" id="help">For secure login, use the official Navi app. Never enter your OTP, UPI PIN or password on this website. <a href="https://play.google.com/store/apps/details?id=com.naviapp" target="_blank" rel="noopener">Download / login to Navi</a></div></section>
     <section class="footer-note" id="terms" role="note">This page is an independent referral preview inspired by the supplied screenshots, not Navi Limited’s official login page. Reward amounts, campaigns, coins, eligibility and payouts may change under Navi’s current terms. Verify account and payment status only in the official Navi app.</section>
-    <div class="bottom-cta"><a href="https://play.google.com/store/apps/details?id=com.naviapp" target="_blank" rel="noopener">Open Navi app / Download</a><button id="bottomShare" type="button" aria-label="Share">⌯</button></div>
+    <div class="bottom-cta"><a href="https://play.google.com/store/apps/details?id=com.naviapp" target="_blank" rel="noopener">Open Navi app / Download</a><button id="bottomShare" type="button" aria-label="Share">⤴</button></div>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
