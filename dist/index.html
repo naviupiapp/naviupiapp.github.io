@@ -2,252 +2,175 @@
 <html lang="hi">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#21002c" />
-  <meta name="description" content="Navi app download karein, apna referral link share karein aur eligible rewards ke liye qualify karein." />
-  <title>Navi Refer & Earn | Download & Share</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#25002d" />
+  <meta name="description" content="Navi rewards और referral preview — official Navi app में login और download करने के लिए।" />
+  <title>Navi Rewards | Refer & Earn</title>
   <style>
-    :root {
-      --ink: #21132a;
-      --muted: #685b6d;
-      --purple: #26002f;
-      --purple-2: #42054f;
-      --mint: #24edb2;
-      --mint-dark: #08b583;
-      --soft-mint: #e8fff7;
-      --cream: #fffaf1;
-      --white: #ffffff;
-      --line: rgba(33, 19, 42, .12);
-      --shadow: 0 22px 60px rgba(42, 0, 54, .13);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--cream);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 16px;
-      line-height: 1.55;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    .topbar { position: absolute; z-index: 2; top: 0; left: 0; right: 0; padding: 22px 0; color: #fff; }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.04em; font-size: 1.18rem; }
-    .brand img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; }
-    .navlinks { display: flex; align-items: center; gap: 24px; color: rgba(255,255,255,.78); font-size: .92rem; }
-    .navlinks a:hover { color: var(--mint); }
-    .nav-cta { color: var(--purple); background: var(--mint); padding: 10px 16px; border-radius: 999px; font-weight: 800; }
-    .hero { overflow: hidden; position: relative; color: #fff; background: radial-gradient(circle at 78% 18%, #6d197b 0, transparent 28%), linear-gradient(135deg, #21002c 0%, #42054f 62%, #26002f 100%); }
-    .hero::after { content: ""; position: absolute; inset: auto -10% -180px auto; width: 580px; height: 380px; border: 1px solid rgba(36,237,178,.22); border-radius: 50%; transform: rotate(-17deg); box-shadow: 0 0 0 30px rgba(36,237,178,.04), 0 0 0 60px rgba(36,237,178,.025); }
-    .hero-inner { min-height: 690px; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 50px; padding-top: 102px; padding-bottom: 80px; position: relative; z-index: 1; }
-    .eyebrow { display: inline-flex; gap: 8px; align-items: center; color: var(--mint); font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
-    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px rgba(36,237,178,.14); }
-    h1 { margin: 18px 0 18px; max-width: 650px; font-size: clamp(2.8rem, 6vw, 5.3rem); line-height: .98; letter-spacing: -.065em; }
-    .hero-copy { max-width: 570px; color: rgba(255,255,255,.73); font-size: 1.13rem; }
-    .hero-copy strong { color: #fff; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 13px 20px; border: 0; border-radius: 999px; font-weight: 800; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { color: var(--purple); background: var(--mint); box-shadow: 0 12px 28px rgba(36,237,178,.22); }
-    .btn-secondary { color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); }
-    .tiny-note { margin-top: 16px; color: rgba(255,255,255,.48); font-size: .82rem; }
-    .hero-card { justify-self: end; width: min(100%, 420px); padding: 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 28px; background: rgba(255,255,255,.1); box-shadow: 0 25px 80px rgba(0,0,0,.24); backdrop-filter: blur(18px); transform: rotate(2deg); }
-    .hero-card-inner { padding: 28px; border-radius: 20px; background: var(--white); color: var(--ink); transform: rotate(-2deg); }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .app-badge { width: 54px; height: 54px; border-radius: 16px; object-fit: cover; }
-    .verified { color: var(--mint-dark); font-size: .78rem; font-weight: 800; }
-    .hero-card h2 { margin: 26px 0 5px; font-size: 1.7rem; letter-spacing: -.04em; }
-    .hero-card p { margin: 0; color: var(--muted); }
-    .reward-box { display: flex; align-items: center; gap: 14px; margin: 24px 0; padding: 15px; border-radius: 18px; background: var(--soft-mint); }
-    .reward-icon { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 12px; color: var(--purple); background: var(--mint); font-size: 1.25rem; }
-    .reward-box b { display: block; font-size: 1rem; }
-    .reward-box span { color: var(--muted); font-size: .78rem; }
-    .card-button { width: 100%; color: var(--purple); background: var(--mint); }
-    .trust-row { display: flex; gap: 18px; margin-top: 26px; color: rgba(255,255,255,.6); font-size: .84rem; }
-    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
-    .section { padding: 94px 0; }
-    .section-heading { max-width: 700px; margin-bottom: 42px; }
-    .kicker { color: var(--mint-dark); font-size: .8rem; font-weight: 900; text-transform: uppercase; letter-spacing: .12em; }
-    h2 { margin: 10px 0 12px; font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.04; letter-spacing: -.055em; }
-    .section-heading p { margin: 0; color: var(--muted); font-size: 1.07rem; }
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .step { min-height: 225px; padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: rgba(255,255,255,.65); }
-    .step-num { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--purple); background: var(--mint); font-weight: 900; }
-    .step h3 { margin: 22px 0 7px; font-size: 1.1rem; letter-spacing: -.02em; }
-    .step p { margin: 0; color: var(--muted); font-size: .92rem; }
-    .referral { color: #fff; background: var(--purple); }
-    .referral-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 70px; }
-    .referral h2 { color: #fff; }
-    .referral p { color: rgba(255,255,255,.68); }
-    .referral-form { padding: 25px; border-radius: 24px; background: #fff; color: var(--ink); box-shadow: var(--shadow); }
-    .referral-form label { display: block; margin-bottom: 8px; font-size: .88rem; font-weight: 800; }
-    .input-row { display: flex; gap: 9px; }
-    input { min-width: 0; width: 100%; border: 1px solid var(--line); border-radius: 13px; padding: 14px; outline: none; background: #fff; color: var(--ink); }
-    input:focus { border-color: var(--mint-dark); box-shadow: 0 0 0 4px rgba(8,181,131,.12); }
-    .save-btn { flex: 0 0 auto; padding-inline: 16px; border: 0; border-radius: 13px; color: var(--purple); background: var(--mint); font-weight: 900; }
-    .form-help { margin: 9px 0 0; color: var(--muted) !important; font-size: .78rem !important; }
-    .share-tools { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
-    .tool-btn { padding: 10px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: #fff; font-size: .86rem; font-weight: 800; }
-    .tool-btn:hover { border-color: var(--mint-dark); background: var(--soft-mint); }
-    .use-link { display: block; overflow: hidden; margin-top: 17px; padding: 12px; border-radius: 12px; color: var(--muted); background: #faf7fb; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .feature { padding: 24px; border-radius: 22px; background: #fff; box-shadow: 0 10px 32px rgba(42,0,54,.06); }
-    .feature-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; color: var(--purple); background: var(--soft-mint); font-size: 1.3rem; }
-    .feature h3 { margin: 20px 0 7px; font-size: 1.1rem; }
-    .feature p { margin: 0; color: var(--muted); font-size: .92rem; }
-    .faq { background: #f4eefa; }
-    .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    details { padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.65); }
-    summary { cursor: pointer; font-weight: 800; }
-    details p { margin: 12px 0 0; color: var(--muted); font-size: .93rem; }
-    footer { padding: 30px 0 42px; color: rgba(255,255,255,.62); background: #180021; }
-    .footer-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; }
-    footer .brand { color: #fff; }
-    .legal { max-width: 700px; margin: 0; font-size: .78rem; line-height: 1.6; }
-    .toast { position: fixed; z-index: 10; right: 20px; bottom: 20px; max-width: min(360px, calc(100% - 40px)); padding: 13px 16px; border-radius: 14px; color: #fff; background: #190021; box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
-    .toast.show { opacity: 1; transform: translateY(0); }
-    @media (max-width: 850px) {
-      .hero-inner, .referral-grid { grid-template-columns: 1fr; }
-      .hero-inner { min-height: auto; padding-top: 135px; }
-      .hero-card { justify-self: start; margin: 10px auto 0; }
-      .steps { grid-template-columns: repeat(2, 1fr); }
-      .referral-grid { gap: 36px; }
-    }
-    @media (max-width: 620px) {
-      .container { width: min(100% - 28px, 520px); }
-      .navlinks { display: none; }
-      .nav-cta { padding: 9px 13px; font-size: .85rem; }
-      .hero-inner { padding-bottom: 60px; }
-      h1 { font-size: clamp(2.75rem, 14vw, 4.2rem); }
-      .hero-copy { font-size: 1rem; }
-      .hero-card-inner { padding: 23px; }
-      .section { padding: 70px 0; }
-      .steps, .features, .faq-list { grid-template-columns: 1fr; }
-      .input-row { flex-direction: column; }
-      .save-btn { min-height: 48px; }
-      .footer-row { flex-direction: column; }
-    }
+    :root { --purple-950:#20002a; --purple-900:#290034; --purple-800:#430052; --purple-700:#6d1c81; --mint:#1af0a8; --mint-2:#80ffd3; --gold:#ffc20d; --gold-2:#fff09a; --ink:#17121c; --muted:#6d6571; --soft:#f6f0f8; --line:#e7e0e8; --green:#19aa55; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:#fff; font-family:"Arial Rounded MT Bold","Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:16px; line-height:1.35; }
+    a { color:inherit; text-decoration:none; }
+    button,input { font:inherit; }
+    button { cursor:pointer; }
+    .app-shell { width:min(100%,480px); margin:0 auto; overflow:hidden; background:#fff; box-shadow:0 0 50px rgba(35,0,48,.12); }
+    .device-top { height:34px; padding:7px 17px 0; display:flex; align-items:flex-start; justify-content:space-between; color:#fff; background:var(--purple-950); font-family:system-ui,sans-serif; font-size:12px; }
+    .device-time { display:flex; align-items:center; gap:9px; }
+    .device-time b { font-weight:500; font-size:12px; }
+    .device-appdot { width:17px; height:17px; display:grid; place-items:center; border-radius:5px; font-size:11px; color:#fff; background:#25d366; }
+    .device-appdot.blue { background:#3d8cff; }
+    .island { position:absolute; top:7px; left:50%; width:139px; height:39px; transform:translateX(-50%); display:grid; place-items:center; border:1px solid #555; border-radius:23px; color:#168cff; background:#000; font-size:20px; box-shadow:0 0 0 1px #111; }
+    .device-signal { display:flex; align-items:center; gap:5px; font-weight:700; }
+    .signal-bars { font-size:11px; letter-spacing:-2px; }
+    .battery { padding:1px 3px; border:1px solid currentColor; border-radius:4px; }
+    .back-link { display:inline-flex; align-items:center; gap:10px; border:0; color:#fff; background:transparent; font-size:16px; }
+    .back-link span { font-family:system-ui,sans-serif; font-size:34px; line-height:.5; }
+    .help-link { border:0; color:#fff; background:transparent; font-size:16px; font-weight:900; }
+    .hero-panel { position:relative; min-height:370px; padding:22px 22px 35px; color:#fff; overflow:hidden; background:radial-gradient(ellipse at 50% 90%,#8d2ea1 0,transparent 46%),linear-gradient(180deg,#2b0036 0%,#540866 72%,#6c147d 100%); }
+    .hero-panel::before { content:""; position:absolute; inset:0; opacity:.42; background:repeating-linear-gradient(135deg,transparent 0 38px,rgba(255,255,255,.045) 39px 40px),radial-gradient(ellipse at 35% 30%,transparent 0 24%,rgba(127,34,152,.6) 25% 26%,transparent 27%); pointer-events:none; }
+    .hero-panel::after { content:""; position:absolute; right:-75px; bottom:-110px; width:320px; height:210px; border:2px solid rgba(209,75,233,.34); border-radius:50%; transform:rotate(-8deg); box-shadow:0 0 0 26px rgba(209,75,233,.08),0 0 0 54px rgba(209,75,233,.05); }
+    .hero-panel>* { position:relative; z-index:1; }
+    .top-nav { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .hero-balance { padding-top:30px; text-align:center; }
+    .hero-balance .sparkles { color:var(--mint); font-size:20px; letter-spacing:24px; }
+    .hero-balance h1 { margin:0; color:var(--mint); font-family:system-ui,sans-serif; font-size:clamp(3.3rem,17vw,5.1rem); font-weight:900; letter-spacing:-.08em; line-height:.98; text-shadow:0 4px 0 rgba(8,103,70,.25); }
+    .hero-balance p { margin:9px 0 0; color:rgba(255,255,255,.8); font-size:1.12rem; }
+    .curve-cut { position:absolute; z-index:2; right:-3%; bottom:-1px; left:-3%; height:30px; border-top:4px solid #ad46c6; border-radius:50% 50% 0 0; background:var(--soft); }
+    .rate-strip { position:relative; z-index:3; margin:-1px 16px 0; padding:12px 8px 17px; text-align:center; background:var(--soft); }
+    .rate-strip strong { font-size:1.25rem; }
+    .coin { display:inline-grid; place-items:center; flex:0 0 auto; width:28px; height:28px; border:3px solid #e49f00; border-radius:50%; color:#9f6900; background:linear-gradient(145deg,#fff67d,#ffb900); font-family:system-ui,sans-serif; font-size:12px; font-weight:900; box-shadow:inset 0 0 0 2px rgba(255,255,255,.42); }
+    .coin.small { width:21px; height:21px; border-width:2px; font-size:9px; }
+    .cash-symbol { color:var(--green); font-size:1.5rem; font-weight:900; }
+    .progress-card { padding:5px 31px 25px; text-align:center; background:var(--soft); }
+    .progress-line { height:4px; margin:0 auto 31px; background:#d7b5e1; position:relative; }
+    .progress-line::before,.progress-line::after { content:""; position:absolute; top:50%; width:10px; height:10px; border-radius:50%; background:#dab7e5; transform:translateY(-50%); }
+    .progress-line::before { left:0; } .progress-line::after { right:0; }
+    .coin-total { display:flex; align-items:center; justify-content:center; gap:8px; font-size:1.75rem; font-weight:900; }
+    .coin-total b { color:#711d88; }
+    .cash-row { display:grid; grid-template-columns:126px 1fr; gap:16px; align-items:center; margin-top:28px; }
+    .gift-box { display:grid; place-items:center; height:94px; border-radius:8px; background:#e7dceb; }
+    .gift-box .gift { display:grid; place-items:center; width:30px; height:46px; border:2px solid #560e66; color:var(--mint); background:linear-gradient(145deg,#8e2ca1,#42004d); box-shadow:4px 4px 0 #9b63a6; font-size:15px; }
+    .get-cash { width:100%; height:58px; border:0; border-radius:9px; color:#fff; background:#d5c6db; font-size:1.18rem; font-weight:900; }
+    .need-more { margin:25px 0 0; font-size:1rem; }
+    .need-more .coin { vertical-align:-5px; }
+    .tiny-note { margin:12px 0 0; color:#827581; font-size:11px; text-align:center; }
+    .festival { position:relative; min-height:630px; padding:28px 18px 38px; overflow:hidden; color:#fff; text-align:center; background:linear-gradient(180deg,#290035 0%,#3d0754 50%,#25002d 100%); }
+    .festival::before { content:"✦  ❄  ✦   ❄  ✦  ❄  ✦"; position:absolute; inset:145px 0 auto; color:rgba(255,255,255,.4); font-size:26px; letter-spacing:14px; transform:rotate(-9deg); }
+    .festival::after { content:"✦   ❄    ✦    ❄   ✦"; position:absolute; bottom:115px; left:-30px; color:rgba(255,255,255,.28); font-size:24px; letter-spacing:16px; transform:rotate(5deg); }
+    .festival>* { position:relative; z-index:1; }
+    .festival-badge { display:inline-block; padding:4px 17px; border:3px solid var(--mint); border-radius:28px; color:var(--gold-2); background:linear-gradient(180deg,#e23c48,#3a0b66); font-size:1.3rem; font-weight:900; box-shadow:0 0 0 4px #8d1c5f,0 0 0 7px var(--gold); }
+    .live-pill { display:inline-block; margin-top:21px; padding:5px 18px; border-radius:18px; color:var(--purple-900); background:#fff; font-size:.83rem; font-weight:900; }
+    .live-pill::before { content:""; display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; background:var(--mint); }
+    .festival-date { margin:24px 0 0; color:var(--mint-2); font-size:1.05rem; font-weight:900; letter-spacing:.16em; }
+    .festival h2 { margin:24px 0 9px; color:var(--mint); font-family:system-ui,sans-serif; font-size:2.6rem; line-height:.98; letter-spacing:-.08em; text-shadow:2px 3px 0 rgba(0,0,0,.16); }
+    .festival h2 span { color:#23e4a6; font-size:1.12em; }
+    .festival h3 { margin:0; font-size:1.45rem; }
+    .offer-dots { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:43px; }
+    .offer-dot { min-width:0; }
+    .offer-ring { display:grid; place-items:center; width:78px; height:78px; margin:auto; border:4px solid #ff3f86; border-radius:50%; color:var(--gold); background:radial-gradient(circle,#290036 42%,#73378b 43% 55%,#180020 56%); font-size:.84rem; font-weight:900; box-shadow:inset 0 0 0 3px #79debb; }
+    .offer-ring b { display:block; color:#fff; font-size:.72rem; }
+    .offer-coins { display:inline-flex; align-items:center; gap:5px; margin-top:-2px; padding:5px 12px; border-radius:20px; color:var(--gold-2); background:#17101c; font-size:.76rem; font-weight:900; }
+    .today { padding:24px 18px 30px; text-align:center; background:#fff; }
+    .section-title { display:flex; align-items:center; justify-content:center; gap:12px; margin:0 0 20px; font-size:1.6rem; font-weight:900; }
+    .section-title::before,.section-title::after { content:""; width:38px; height:3px; border-radius:10px; background:linear-gradient(90deg,transparent,#b84bca); }
+    .section-title::after { background:linear-gradient(90deg,#b84bca,transparent); }
+    .earnings-head { position:relative; padding:25px 20px 40px; color:#fff; background:linear-gradient(180deg,#2c0039,#5c136c); }
+    .earnings-head::before { content:""; position:absolute; inset:0; opacity:.3; background:repeating-linear-gradient(0deg,transparent 0 40px,rgba(255,255,255,.12) 41px 42px),repeating-linear-gradient(90deg,transparent 0 40px,rgba(255,255,255,.12) 41px 42px); }
+    .earnings-head>* { position:relative; z-index:1; }
+    .earnings-total { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:38px; font-family:system-ui,sans-serif; font-size:2.7rem; font-weight:900; }
+    .earnings-total .coin { width:34px; height:34px; font-size:14px; }
+    .earnings-subtitle { margin:2px 0 0; text-align:center; font-size:1rem; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:62px; padding:13px 8px; border-radius:9px; background:rgba(255,255,255,.12); text-align:center; }
+    .stat { position:relative; }
+    .stat+.stat::before { content:""; position:absolute; left:0; top:3px; bottom:3px; width:2px; background:rgba(255,255,255,.34); }
+    .stat strong { display:block; font-family:system-ui,sans-serif; font-size:1.28rem; }
+    .stat strong::before { content:""; display:inline-block; width:13px; height:13px; margin-right:7px; border-radius:50%; vertical-align:2px; background:#d8d8d8; }
+    .stat:nth-child(2) strong::before { background:var(--gold); } .stat:nth-child(3) strong::before { background:var(--mint); }
+    .stat span { font-size:.78rem; }
+    .referees { padding:22px 18px 10px; background:#fff; }
+    .referees h2 { margin:0 0 20px; text-align:center; font-size:1.35rem; }
+    .referee { display:grid; grid-template-columns:82px 1fr auto; align-items:center; gap:11px; min-height:108px; border-bottom:1px solid var(--line); }
+    .progress-ring { display:grid; place-items:center; width:69px; height:69px; border:10px solid #d9d9d9; border-right-color:var(--green); border-top-color:var(--green); border-radius:50%; font-family:system-ui,sans-serif; font-size:.8rem; font-weight:900; }
+    .progress-ring.done { border-color:var(--green); }
+    .referee-name { overflow:hidden; font-size:1rem; text-overflow:ellipsis; white-space:nowrap; }
+    .referee-earn { margin-top:3px; color:var(--green); font-family:system-ui,sans-serif; font-size:.89rem; font-weight:900; }
+    .referee-earn span { color:#7a727d; font-weight:500; }
+    .status { padding:9px 12px; border-radius:6px; color:#6b6670; background:#f3f3f3; font-size:.78rem; font-weight:900; white-space:nowrap; }
+    .status.done { color:#169453; background:#e1fff0; }
+    .share-hero { position:relative; min-height:735px; padding:18px 20px 20px; overflow:hidden; color:#fff; text-align:center; background:linear-gradient(180deg,#270032,#1e0027); }
+    .share-hero::before { content:"✦  ❄  ✦  ❄  ✦"; position:absolute; top:15px; right:-30px; color:rgba(255,255,255,.65); font-size:18px; letter-spacing:8px; }
+    .share-hero::after { content:""; position:absolute; bottom:70px; left:-20%; width:140%; height:1px; background:rgba(255,255,255,.25); }
+    .share-hero>* { position:relative; z-index:1; }
+    .share-badge { display:inline-block; margin-top:8px; padding:7px 21px; border-radius:18px; color:#27202b; background:#fff; font-weight:900; letter-spacing:.05em; }
+    .share-title { margin:32px 0 0; color:#d9c6e9; font-size:2.95rem; font-weight:900; letter-spacing:-.08em; text-shadow:2px 3px 0 #6e388a; }
+    .share-title .green { color:var(--mint); } .share-arrow { display:inline-block; color:#3cdb9d; transform:translateY(-5px) rotate(-25deg); }
+    .win-up { margin:32px 0 0; font-size:1.25rem; }
+    .win-amount { margin:7px 0; color:var(--mint); font-family:system-ui,sans-serif; font-size:3.9rem; font-weight:900; letter-spacing:-.08em; }
+    .strike { margin-right:9px; color:#aaa0ae; font-size:1.25rem; text-decoration:line-through; vertical-align:14px; }
+    .coins-friend { display:inline-flex; align-items:center; gap:7px; font-size:1.16rem; }
+    .level-row { display:grid; grid-template-columns:repeat(4,1fr); align-items:end; gap:7px; margin-top:56px; }
+    .level { position:relative; min-height:185px; padding:27px 5px 13px; border:1px solid rgba(255,255,255,.34); border-radius:11px 11px 0 0; background:rgba(255,255,255,.06); }
+    .level:last-child { min-height:220px; background:linear-gradient(180deg,rgba(180,100,201,.35),rgba(255,255,255,.07)); }
+    .level-label { position:absolute; top:-27px; left:50%; padding:3px 12px; border-radius:14px; color:#fff; background:#604067; font-size:.72rem; transform:translateX(-50%); white-space:nowrap; }
+    .plane { color:#2dd39d; font-size:2rem; transform:rotate(-8deg); }
+    .level p { margin:13px 0 0; font-size:.86rem; } .coin-pot { display:grid; place-items:center; position:absolute; right:5px; top:-48px; width:54px; height:58px; border-radius:48% 48% 28% 28%; color:var(--gold); background:linear-gradient(145deg,#ffc400,#854900); font-size:1.5rem; transform:rotate(8deg); box-shadow:0 6px 0 #2c003a; }
+    .know-more { margin-top:39px; padding:14px 31px; border:2px solid #efd8ff; border-radius:7px; color:#fff; background:transparent; font-size:1rem; font-weight:900; }
+    .social-proof { position:absolute; right:0; bottom:14px; left:0; padding:12px 0; color:rgba(255,255,255,.75); background:#050406; font-family:system-ui,sans-serif; font-size:.68rem; letter-spacing:.1em; white-space:nowrap; }
+    .social-proof b { color:var(--mint); }
+    .invite { padding:26px 16px; text-align:center; background:#fff; }
+    .invite .section-title { margin-bottom:20px; font-size:1.25rem; }
+    .invite-actions { display:grid; grid-template-columns:1fr 58px; gap:8px; }
+    .share-button,.copy-button { min-height:58px; border:0; border-radius:8px; color:#fff; background:#30003b; font-size:1.1rem; font-weight:900; }
+    .copy-button { font-size:1.65rem; }
+    .terms { display:inline-block; margin:19px 0 9px; color:#3c2941; text-decoration:underline; }
+    .referral-field { display:flex; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid var(--line); }
+    .referral-field input { min-width:0; flex:1; padding:0; border:0; outline:0; color:#6b6170; background:transparent; text-align:center; font-size:.95rem; text-decoration:underline; }
+    .referral-field button { border:0; color:#31003c; background:transparent; font-size:1.15rem; }
+    .login-box { margin:18px 16px 0; padding:13px 14px; border-radius:13px; color:#3e3044; background:#f4edf7; font-size:.78rem; }
+    .login-box a { color:#5e0f76; font-weight:900; text-decoration:underline; }
+    .bottom-cta { position:sticky; bottom:0; z-index:5; display:grid; grid-template-columns:1fr 56px; gap:8px; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.93); border-top:1px solid rgba(0,0,0,.08); backdrop-filter:blur(12px); }
+    .bottom-cta a,.bottom-cta button { min-height:48px; border:0; border-radius:9px; color:#fff; background:#30003b; font-weight:900; }
+    .bottom-cta button { font-size:1.4rem; }
+    .footer-note { padding:18px 20px 26px; color:#817885; background:#fff; font-size:.72rem; line-height:1.55; text-align:center; }
+    .toast { position:fixed; z-index:20; right:16px; bottom:86px; left:16px; max-width:440px; margin:auto; padding:13px 16px; border-radius:12px; color:#fff; background:#1c0025; box-shadow:0 14px 35px rgba(0,0,0,.22); opacity:0; transform:translateY(12px); pointer-events:none; transition:.2s ease; }
+    .toast.show { opacity:1; transform:translateY(0); }
+    @media (min-width:481px) { body { background:#f0eaf3; } .app-shell { min-height:100vh; } }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container nav">
-      <a class="brand" href="#top" aria-label="Navi Refer and Earn home"><img src="assets/navi-logo.png" alt="Navi logo" /> Navi Refer & Earn</a>
-      <nav class="navlinks" aria-label="Main navigation">
-        <a href="#kaise-kaam">Kaise kaam karta hai</a>
-        <a href="#faq">FAQ</a>
-        <a class="nav-cta" href="#referral">Link share karein</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-inner">
-        <div>
-          <div class="eyebrow">Navi app referral</div>
-          <h1>Download karo.<br /><span style="color:var(--mint)">Share karo.</span><br />Reward pao.</h1>
-          <p class="hero-copy">Navi app ko apne referral link se friends aur family ke saath share karein. <strong>Eligible action complete hone par reward</strong> Navi ke current offer aur terms ke hisaab se mil sakta hai.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" id="heroDownload" href="https://play.google.com/store/apps/details?id=com.naviapp" target="_blank" rel="noopener">Navi app download karein</a>
-            <a class="btn btn-secondary" href="#referral">Referral link set karein</a>
-          </div>
-          <p class="tiny-note">Android ke liye official Google Play listing. Offer amount aur eligibility app mein check karein.</p>
-          <div class="trust-row"><span>✓ Official app listing</span><span>✓ Simple sharing</span></div>
-        </div>
-        <div class="hero-card" aria-label="Referral reward preview">
-          <div class="hero-card-inner">
-            <div class="card-top"><img class="app-badge" src="assets/navi-logo.png" alt="Navi app" /><span class="verified">● Offer terms apply</span></div>
-            <h2>Har successful referral ka update</h2>
-            <p>Apne Navi app ke Refer & Earn section mein live reward status dekhein.</p>
-            <div class="reward-box"><div class="reward-icon">₹</div><div><b>Reward amount app mein dekhein</b><span>Offer, eligibility aur payout Navi decide karta hai.</span></div></div>
-            <a class="btn card-button" href="#referral">Apna link add karein</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="kaise-kaam">
-      <div class="container">
-        <div class="section-heading"><span class="kicker">Easy process</span><h2>Referral kaise kaam karta hai?</h2><p>Bas apna link ready rakhein, sahi logon tak share karein aur Navi app ke rules follow karein.</p></div>
-        <div class="steps">
-          <article class="step"><div class="step-num">1</div><h3>Apna link save karein</h3><p>Referral section se mila unique link neeche add karke save karein.</p></article>
-          <article class="step"><div class="step-num">2</div><h3>Friends ko bhejein</h3><p>WhatsApp ya copy link se invite share karein. Unhe link se hi start karna chahiye.</p></article>
-          <article class="step"><div class="step-num">3</div><h3>Eligible action</h3><p>Friend sign up, KYC ya qualifying payment jaisa jo action offer mein ho, woh complete kare.</p></article>
-          <article class="step"><div class="step-num">4</div><h3>Reward status check karein</h3><p>Reward/cashback ka update Navi app ke referral ya rewards section mein dekhein.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section referral" id="referral">
-      <div class="container referral-grid">
-        <div><span class="kicker" style="color:var(--mint)">Your sharing hub</span><h2>Apna referral link ek jagah save karein.</h2><p>Link save hote hi neeche ke buttons se share ya copy kar sakte hain. Browser mein locally save rahega.</p></div>
-        <div class="referral-form">
-          <label for="referralLink">Navi referral / download link</label>
-          <div class="input-row"><input id="referralLink" type="url" inputmode="url" placeholder="https://r.navi.com/your-link" aria-describedby="linkHelp" /><button class="save-btn" id="saveLink" type="button">Save link</button></div>
-          <p class="form-help" id="linkHelp">Agar referral link nahi hai, official download link use karke Navi app ke Refer & Earn section se apna link lein.</p>
-          <div class="share-tools"><button class="tool-btn" id="copyLink" type="button">Copy link</button><button class="tool-btn" id="whatsapp" type="button">WhatsApp</button><button class="tool-btn" id="nativeShare" type="button">Share</button></div>
-          <div class="use-link" id="savedLink">Abhi official Google Play download link ready hai.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-heading"><span class="kicker">Why people use Navi</span><h2>Daily money tasks, one app mein.</h2><p>Features aur availability user, location aur Navi ke current product/offer terms ke hisaab se vary kar sakte hain.</p></div>
-        <div class="features">
-          <article class="feature"><div class="feature-icon">↗</div><h3>UPI payments</h3><p>QR scan, online payments aur money transfer jaise everyday use cases ke liye.</p></article>
-          <article class="feature"><div class="feature-icon">▣</div><h3>Recharge & bills</h3><p>Mobile recharge aur selected bill payments ko ek hi place se manage karein.</p></article>
-          <article class="feature"><div class="feature-icon">✦</div><h3>Rewards & offers</h3><p>Eligible transactions ya campaigns par available offers ko app mein check karein.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section faq" id="faq">
-      <div class="container">
-        <div class="section-heading"><span class="kicker">Important to know</span><h2>Common questions</h2></div>
-        <div class="faq-list">
-          <details open><summary>Reward kitna milega?</summary><p>Fixed amount yahan promise nahi kiya gaya hai. Reward, cashback, limits aur eligibility current Navi offer mein dikhte hain aur time ke saath badal sakte hain.</p></details>
-          <details><summary>Reward kab milega?</summary><p>Qualifying action aur verification complete hone ke baad Navi ke terms ke hisaab se status update hota hai. Exact timeline app mein check karein.</p></details>
-          <details><summary>Referral link zaroori hai?</summary><p>Attribution ke liye friend ko aapke eligible referral link se start karna chahiye. Best result ke liye invite link se hi app open/install karayein.</p></details>
-          <details><summary>Kya OTP ya UPI PIN dena hai?</summary><p>Nahi. OTP, UPI PIN, card PIN ya password kisi ke saath share na karein. Payment receive karne ke liye UPI PIN ki zaroorat nahi hoti.</p></details>
-        </div>
-      </div>
-    </section>
+  <main class="app-shell">
+    <div class="device-top"><div class="device-time"><b>10:53</b><span class="device-appdot">◉</span><span class="device-appdot blue">▣</span></div><div class="island">◉)))</div><div class="device-signal"><span>5G+</span><span class="signal-bars">▂▅▇</span><span>5G</span><span class="signal-bars">▂▅▇</span><span class="battery">74</span></div></div>
+    <section class="hero-panel" id="home"><div class="top-nav"><a class="back-link" href="#home" aria-label="Back"><span>‹</span></a><a class="help-link" href="#help">HELP</a></div><div class="hero-balance"><div class="sparkles">✦　✦</div><h1>₹540</h1><p>Cashback earned on Navi</p></div><div class="curve-cut"></div></section>
+    <section class="rate-strip"><strong><span class="coin small">N</span> 100 = ₹1</strong><span class="cash-symbol">　▣</span><span> Get real cash</span></section>
+    <section class="progress-card"><div class="progress-line"></div><div class="coin-total"><span class="coin">N</span><strong>787</strong><b>= ₹7.87</b></div><div class="cash-row"><div class="gift-box"><div class="gift">N</div></div><button class="get-cash" type="button" id="cashButton">Get ₹7 cash　›</button></div><p class="need-more">You need <span class="coin small">N</span> 213 more to get cash</p><p class="tiny-note">Preview balance — actual coins and cash eligibility Navi app में देखें।</p></section>
+    <section class="festival" id="offers"><div class="festival-badge">MEGA<br /><span style="color:var(--mint)">CASHBACK</span></div><div class="live-pill">LIVE NOW</div><p class="festival-date">20 DEC 2026 – 3 JAN 2027</p><h2>Win <span>2X</span> cashback</h2><h3>Unlock up to ₹1,000</h3><div class="offer-dots"><div class="offer-dot"><div class="offer-ring">DEC<br /><b>22</b></div><span class="offer-coins"><span class="coin small">N</span>75</span></div><div class="offer-dot"><div class="offer-ring">DEC<br /><b>21</b></div><span class="offer-coins"><span class="coin small">N</span>50</span></div><div class="offer-dot"><div class="offer-ring">DEC<br /><b>20</b></div><span class="offer-coins"><span class="coin small">N</span>100</span></div><div class="offer-dot"><div class="offer-ring">DAILY<br /><b>50</b></div><span class="offer-coins"><span class="coin small">N</span>50–100</span></div></div><p class="tiny-note" style="color:rgba(255,255,255,.55);margin-top:28px">Campaign preview based on the supplied reference. Offers and dates may change in Navi.</p></section>
+    <section class="today"><h2 class="section-title">TODAY’S OFFER</h2><div style="height:65px;border-radius:14px;background:linear-gradient(135deg,#f6eaf9,#fff)"></div></section>
+    <section class="earnings-head" id="earnings"><div class="top-nav"><a class="back-link" href="#home" aria-label="Back"><span>‹</span></a><a class="help-link" href="#help">HELP</a></div><div class="earnings-total"><span class="coin">N</span>29,678 <span style="font-size:2.3rem">›</span></div><p class="earnings-subtitle">Referral Earnings</p><div class="stats"><div class="stat"><strong>10</strong><span>Total Invited</span></div><div class="stat"><strong>1</strong><span>In Progress</span></div><div class="stat"><strong>6</strong><span>Completed</span></div></div></section>
+    <section class="referees"><h2>— My Referees —</h2><div class="referee"><div class="progress-ring">1/3</div><div><div class="referee-name">Abul Khair... <span style="color:var(--green);font-size:.75rem">• Today’s payment done</span></div><div class="referee-earn">678 coins <span>earned</span></div></div><span class="status done">✓ Reminded</span></div><div class="referee"><div class="progress-ring">1/3</div><div><div class="referee-name">600XXXXXX62</div><div class="referee-earn">5,000 coins <span>earned</span></div></div><span class="status">Expired</span></div><div class="referee"><div class="progress-ring done">1/1</div><div><div class="referee-name">940XXXXXX15</div><div class="referee-earn">5,000 coins <span>earned</span></div></div><span class="status done">🎉 Completed</span></div><div class="referee"><div class="progress-ring done">1/1</div><div><div class="referee-name">Sarajit Das</div><div class="referee-earn">5,000 coins <span>earned</span></div></div><span class="status done">🎉 Completed</span></div><div class="referee"><div class="progress-ring done">1/1</div><div><div class="referee-name">690XXXXXX16</div><div class="referee-earn">5,000 coins <span>earned</span></div></div><span class="status done">🎉 Completed</span></div><div class="referee"><div class="progress-ring">0/1</div><div><div class="referee-name">Samir biswas</div><div class="referee-earn" style="color:var(--ink)">0 coins <span>earned</span></div></div><span class="status">Expired</span></div><p class="tiny-note">Demo dashboard layout — personal referral data official Navi app में ही verify करें।</p></section>
+    <section class="share-hero" id="share"><div class="festival-badge" style="font-size:.95rem;padding:3px 13px">MEGA <span style="color:var(--mint)">CASHBACK</span></div><div class="share-badge">MORE REWARDS</div><h2 class="share-title">Share <span class="green">to Win</span> <span class="share-arrow">➤</span></h2><p class="win-up">Win up to</p><p class="win-amount"><span class="strike">₹180</span>₹360</p><p class="coins-friend"><span class="coin">N</span> 36,000 coins per friend</p><div class="level-row"><div class="level"><span class="level-label">Level 1</span><div class="plane">➤</div><p>Level<br />complete</p><small>1 friend</small></div><div class="level"><span class="level-label">Level 2</span><div class="plane">➤</div><p>Level<br />complete</p><small>2 friends</small></div><div class="level"><span class="level-label">Level 3</span><div class="plane">➤</div><p>Level<br />complete</p><small>3 friends</small></div><div class="level"><span class="level-label">4+ friends</span><div class="coin-pot">N</div><p>win up to<br /><b style="color:#fff;font-size:1.2rem">₹360</b></p><small>per friend</small></div></div><button class="know-more" type="button" id="knowMore">Know more　›</button><div class="social-proof">● 18.6 LAKH PEOPLE EARNED　<b>₹13.1 CRORE CASHBACK</b> ...</div></section>
+    <section class="invite" id="invite"><h2 class="section-title">Invite your friends</h2><div class="invite-actions"><button class="share-button" id="shareButton" type="button">◉　Share and Earn</button><button class="copy-button" id="copyButton" type="button" aria-label="Copy referral link">⌘</button></div><a class="terms" href="#terms">Terms and Conditions</a><div class="referral-field"><input id="referralLink" type="url" aria-label="Referral link" value="https://r.navi.com/8SnObB" /><button id="saveLink" type="button" aria-label="Save referral link">▣</button></div><div class="login-box" id="help">Secure login ke liye official Navi app use karein. Website par OTP, UPI PIN ya password enter na karein. <a href="https://play.google.com/store/apps/details?id=com.naviapp" target="_blank" rel="noopener">Navi download / login</a></div></section>
+    <section class="footer-note" id="terms" role="note">यह page supplied screenshots से inspired referral preview है, Navi Limited का official login page नहीं। Reward amount, campaign, coins, eligibility और payout Navi के current terms के अनुसार बदल सकते हैं। Actual account या payment status official Navi app में ही verify करें।</section>
+    <div class="bottom-cta"><a href="https://play.google.com/store/apps/details?id=com.naviapp" target="_blank" rel="noopener">Navi app खोलें / Download</a><button id="bottomShare" type="button" aria-label="Share">⌯</button></div>
   </main>
-
-  <footer>
-    <div class="container footer-row">
-      <a class="brand" href="#top"><img src="assets/navi-logo.png" alt="Navi logo" /> Navi Refer & Earn</a>
-      <p class="legal">Yeh independent referral landing page hai; Navi Limited ki official website nahi. Navi app, referral rewards, cashback, eligibility, payout aur terms Navi ke control mein hain aur badal sakte hain. Start karne se pehle app mein latest offer check karein. Kabhi bhi OTP, UPI PIN ya password share na karein.</p>
-    </div>
-  </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     const officialLink = 'https://play.google.com/store/apps/details?id=com.naviapp';
-    const input = document.getElementById('referralLink');
-    const savedLink = document.getElementById('savedLink');
+    const linkInput = document.getElementById('referralLink');
     const toast = document.getElementById('toast');
-    let activeLink = localStorage.getItem('naviReferralLink') || officialLink;
-    input.value = localStorage.getItem('naviReferralLink') || '';
-    const showToast = (message) => { toast.textContent = message; toast.classList.add('show'); clearTimeout(window.toastTimer); window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800); };
-    const renderLink = () => { savedLink.textContent = activeLink === officialLink ? 'Official Google Play download link active hai.' : 'Saved referral link: ' + activeLink; };
-    const getLink = () => activeLink || officialLink;
-    document.getElementById('saveLink').addEventListener('click', () => {
-      const value = input.value.trim();
-      if (value && !/^https?:\/\//i.test(value)) { showToast('Please valid https:// link paste karein.'); input.focus(); return; }
-      activeLink = value || officialLink;
-      if (value) localStorage.setItem('naviReferralLink', value); else localStorage.removeItem('naviReferralLink');
-      renderLink(); showToast(value ? 'Referral link save ho gaya.' : 'Official download link active hai.');
-    });
-    document.getElementById('copyLink').addEventListener('click', async () => { try { await navigator.clipboard.writeText(getLink()); showToast('Link copy ho gaya.'); } catch { showToast('Link copy nahi hua—manually select karke copy karein.'); } });
-    document.getElementById('whatsapp').addEventListener('click', () => { const text = encodeURIComponent('Navi app yahan se download karo: ' + getLink()); window.open('https://wa.me/?text=' + text, '_blank', 'noopener'); });
-    document.getElementById('nativeShare').addEventListener('click', async () => { if (navigator.share) { try { await navigator.share({ title: 'Navi app', text: 'Navi app yahan se download karo:', url: getLink() }); } catch {} } else { try { await navigator.clipboard.writeText(getLink()); showToast('Sharing available nahi hai—link copy ho gaya.'); } catch { showToast('Link: ' + getLink()); } } });
-    renderLink();
+    const saved = localStorage.getItem('naviReferralLink');
+    if (saved) linkInput.value = saved;
+    const showToast = (text) => { toast.textContent = text; toast.classList.add('show'); clearTimeout(window.toastTimer); window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2600); };
+    const getLink = () => linkInput.value.trim() || officialLink;
+    const saveLink = () => { const value = linkInput.value.trim(); if (value && !/^https?:\/\//i.test(value)) { showToast('Valid https:// referral link paste करें।'); return; } if (value) localStorage.setItem('naviReferralLink', value); else { linkInput.value = officialLink; localStorage.removeItem('naviReferralLink'); } showToast('Referral link save हो गया।'); };
+    const copyLink = async () => { try { await navigator.clipboard.writeText(getLink()); showToast('Referral link copy हो गया।'); } catch { showToast('Copy unavailable — link manually copy करें।'); } };
+    const shareLink = async () => { const url = getLink(); if (navigator.share) { try { await navigator.share({title:'Navi Refer & Earn',text:'Navi app यहाँ से download करो:',url}); } catch {} } else { window.open('https://wa.me/?text=' + encodeURIComponent('Navi app यहाँ से download करो: ' + url), '_blank', 'noopener'); } };
+    document.getElementById('saveLink').addEventListener('click', saveLink);
+    document.getElementById('copyButton').addEventListener('click', copyLink);
+    document.getElementById('shareButton').addEventListener('click', shareLink);
+    document.getElementById('bottomShare').addEventListener('click', shareLink);
+    document.getElementById('cashButton').addEventListener('click', () => showToast('Cash eligibility official Navi app में check करें।'));
+    document.getElementById('knowMore').addEventListener('click', () => document.getElementById('terms').scrollIntoView({behavior:'smooth'}));
   </script>
 </body>
 </html>
