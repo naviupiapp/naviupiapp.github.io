@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#21002c" />
+  <meta name="description" content="Navi app download karein, apna referral link share karein aur eligible rewards ke liye qualify karein." />
+  <title>Navi Refer & Earn | Download & Share</title>
+  <style>
+    :root {
+      --ink: #21132a;
+      --muted: #685b6d;
+      --purple: #26002f;
+      --purple-2: #42054f;
+      --mint: #24edb2;
+      --mint-dark: #08b583;
+      --soft-mint: #e8fff7;
+      --cream: #fffaf1;
+      --white: #ffffff;
+      --line: rgba(33, 19, 42, .12);
+      --shadow: 0 22px 60px rgba(42, 0, 54, .13);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { position: absolute; z-index: 2; top: 0; left: 0; right: 0; padding: 22px 0; color: #fff; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.04em; font-size: 1.18rem; }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; }
+    .navlinks { display: flex; align-items: center; gap: 24px; color: rgba(255,255,255,.78); font-size: .92rem; }
+    .navlinks a:hover { color: var(--mint); }
+    .nav-cta { color: var(--purple); background: var(--mint); padding: 10px 16px; border-radius: 999px; font-weight: 800; }
+    .hero { overflow: hidden; position: relative; color: #fff; background: radial-gradient(circle at 78% 18%, #6d197b 0, transparent 28%), linear-gradient(135deg, #21002c 0%, #42054f 62%, #26002f 100%); }
+    .hero::after { content: ""; position: absolute; inset: auto -10% -180px auto; width: 580px; height: 380px; border: 1px solid rgba(36,237,178,.22); border-radius: 50%; transform: rotate(-17deg); box-shadow: 0 0 0 30px rgba(36,237,178,.04), 0 0 0 60px rgba(36,237,178,.025); }
+    .hero-inner { min-height: 690px; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 50px; padding-top: 102px; padding-bottom: 80px; position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; color: var(--mint); font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px rgba(36,237,178,.14); }
+    h1 { margin: 18px 0 18px; max-width: 650px; font-size: clamp(2.8rem, 6vw, 5.3rem); line-height: .98; letter-spacing: -.065em; }
+    .hero-copy { max-width: 570px; color: rgba(255,255,255,.73); font-size: 1.13rem; }
+    .hero-copy strong { color: #fff; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 13px 20px; border: 0; border-radius: 999px; font-weight: 800; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: var(--purple); background: var(--mint); box-shadow: 0 12px 28px rgba(36,237,178,.22); }
+    .btn-secondary { color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); }
+    .tiny-note { margin-top: 16px; color: rgba(255,255,255,.48); font-size: .82rem; }
+    .hero-card { justify-self: end; width: min(100%, 420px); padding: 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 28px; background: rgba(255,255,255,.1); box-shadow: 0 25px 80px rgba(0,0,0,.24); backdrop-filter: blur(18px); transform: rotate(2deg); }
+    .hero-card-inner { padding: 28px; border-radius: 20px; background: var(--white); color: var(--ink); transform: rotate(-2deg); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .app-badge { width: 54px; height: 54px; border-radius: 16px; object-fit: cover; }
+    .verified { color: var(--mint-dark); font-size: .78rem; font-weight: 800; }
+    .hero-card h2 { margin: 26px 0 5px; font-size: 1.7rem; letter-spacing: -.04em; }
+    .hero-card p { margin: 0; color: var(--muted); }
+    .reward-box { display: flex; align-items: center; gap: 14px; margin: 24px 0; padding: 15px; border-radius: 18px; background: var(--soft-mint); }
+    .reward-icon { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 12px; color: var(--purple); background: var(--mint); font-size: 1.25rem; }
+    .reward-box b { display: block; font-size: 1rem; }
+    .reward-box span { color: var(--muted); font-size: .78rem; }
+    .card-button { width: 100%; color: var(--purple); background: var(--mint); }
+    .trust-row { display: flex; gap: 18px; margin-top: 26px; color: rgba(255,255,255,.6); font-size: .84rem; }
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+    .section { padding: 94px 0; }
+    .section-heading { max-width: 700px; margin-bottom: 42px; }
+    .kicker { color: var(--mint-dark); font-size: .8rem; font-weight: 900; text-transform: uppercase; letter-spacing: .12em; }
+    h2 { margin: 10px 0 12px; font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.04; letter-spacing: -.055em; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 1.07rem; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .step { min-height: 225px; padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: rgba(255,255,255,.65); }
+    .step-num { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--purple); background: var(--mint); font-weight: 900; }
+    .step h3 { margin: 22px 0 7px; font-size: 1.1rem; letter-spacing: -.02em; }
+    .step p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .referral { color: #fff; background: var(--purple); }
+    .referral-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 70px; }
+    .referral h2 { color: #fff; }
+    .referral p { color: rgba(255,255,255,.68); }
+    .referral-form { padding: 25px; border-radius: 24px; background: #fff; color: var(--ink); box-shadow: var(--shadow); }
+    .referral-form label { display: block; margin-bottom: 8px; font-size: .88rem; font-weight: 800; }
+    .input-row { display: flex; gap: 9px; }
+    input { min-width: 0; width: 100%; border: 1px solid var(--line); border-radius: 13px; padding: 14px; outline: none; background: #fff; color: var(--ink); }
+    input:focus { border-color: var(--mint-dark); box-shadow: 0 0 0 4px rgba(8,181,131,.12); }
+    .save-btn { flex: 0 0 auto; padding-inline: 16px; border: 0; border-radius: 13px; color: var(--purple); background: var(--mint); font-weight: 900; }
+    .form-help { margin: 9px 0 0; color: var(--muted) !important; font-size: .78rem !important; }
+    .share-tools { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .tool-btn { padding: 10px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: #fff; font-size: .86rem; font-weight: 800; }
+    .tool-btn:hover { border-color: var(--mint-dark); background: var(--soft-mint); }
+    .use-link { display: block; overflow: hidden; margin-top: 17px; padding: 12px; border-radius: 12px; color: var(--muted); background: #faf7fb; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature { padding: 24px; border-radius: 22px; background: #fff; box-shadow: 0 10px 32px rgba(42,0,54,.06); }
+    .feature-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; color: var(--purple); background: var(--soft-mint); font-size: 1.3rem; }
+    .feature h3 { margin: 20px 0 7px; font-size: 1.1rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .faq { background: #f4eefa; }
+    .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    details { padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.65); }
+    summary { cursor: pointer; font-weight: 800; }
+    details p { margin: 12px 0 0; color: var(--muted); font-size: .93rem; }
+    footer { padding: 30px 0 42px; color: rgba(255,255,255,.62); background: #180021; }
+    .footer-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; }
+    footer .brand { color: #fff; }
+    .legal { max-width: 700px; margin: 0; font-size: .78rem; line-height: 1.6; }
+    .toast { position: fixed; z-index: 10; right: 20px; bottom: 20px; max-width: min(360px, calc(100% - 40px)); padding: 13px 16px; border-radius: 14px; color: #fff; background: #190021; box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 850px) {
+      .hero-inner, .referral-grid { grid-template-columns: 1fr; }
+      .hero-inner { min-height: auto; padding-top: 135px; }
+      .hero-card { justify-self: start; margin: 10px auto 0; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .referral-grid { gap: 36px; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 28px, 520px); }
+      .navlinks { display: none; }
+      .nav-cta { padding: 9px 13px; font-size: .85rem; }
+      .hero-inner { padding-bottom: 60px; }
+      h1 { font-size: clamp(2.75rem, 14vw, 4.2rem); }
+      .hero-copy { font-size: 1rem; }
+      .hero-card-inner { padding: 23px; }
+      .section { padding: 70px 0; }
+      .steps, .features, .faq-list { grid-template-columns: 1fr; }
+      .input-row { flex-direction: column; }
+      .save-btn { min-height: 48px; }
+      .footer-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Navi Refer and Earn home"><img src="assets/navi-logo.png" alt="Navi logo" /> Navi Refer & Earn</a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#kaise-kaam">Kaise kaam karta hai</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#referral">Link share karein</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <div class="eyebrow">Navi app referral</div>
+          <h1>Download karo.<br /><span style="color:var(--mint)">Share karo.</span><br />Reward pao.</h1>
+          <p class="hero-copy">Navi app ko apne referral link se friends aur family ke saath share karein. <strong>Eligible action complete hone par reward</strong> Navi ke current offer aur terms ke hisaab se mil sakta hai.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="heroDownload" href="https://play.google.com/store/apps/details?id=com.naviapp" target="_blank" rel="noopener">Navi app download karein</a>
+            <a class="btn btn-secondary" href="#referral">Referral link set karein</a>
+          </div>
+          <p class="tiny-note">Android ke liye official Google Play listing. Offer amount aur eligibility app mein check karein.</p>
+          <div class="trust-row"><span>✓ Official app listing</span><span>✓ Simple sharing</span></div>
+        </div>
+        <div class="hero-card" aria-label="Referral reward preview">
+          <div class="hero-card-inner">
+            <div class="card-top"><img class="app-badge" src="assets/navi-logo.png" alt="Navi app" /><span class="verified">● Offer terms apply</span></div>
+            <h2>Har successful referral ka update</h2>
+            <p>Apne Navi app ke Refer & Earn section mein live reward status dekhein.</p>
+            <div class="reward-box"><div class="reward-icon">₹</div><div><b>Reward amount app mein dekhein</b><span>Offer, eligibility aur payout Navi decide karta hai.</span></div></div>
+            <a class="btn card-button" href="#referral">Apna link add karein</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kaise-kaam">
+      <div class="container">
+        <div class="section-heading"><span class="kicker">Easy process</span><h2>Referral kaise kaam karta hai?</h2><p>Bas apna link ready rakhein, sahi logon tak share karein aur Navi app ke rules follow karein.</p></div>
+        <div class="steps">
+          <article class="step"><div class="step-num">1</div><h3>Apna link save karein</h3><p>Referral section se mila unique link neeche add karke save karein.</p></article>
+          <article class="step"><div class="step-num">2</div><h3>Friends ko bhejein</h3><p>WhatsApp ya copy link se invite share karein. Unhe link se hi start karna chahiye.</p></article>
+          <article class="step"><div class="step-num">3</div><h3>Eligible action</h3><p>Friend sign up, KYC ya qualifying payment jaisa jo action offer mein ho, woh complete kare.</p></article>
+          <article class="step"><div class="step-num">4</div><h3>Reward status check karein</h3><p>Reward/cashback ka update Navi app ke referral ya rewards section mein dekhein.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section referral" id="referral">
+      <div class="container referral-grid">
+        <div><span class="kicker" style="color:var(--mint)">Your sharing hub</span><h2>Apna referral link ek jagah save karein.</h2><p>Link save hote hi neeche ke buttons se share ya copy kar sakte hain. Browser mein locally save rahega.</p></div>
+        <div class="referral-form">
+          <label for="referralLink">Navi referral / download link</label>
+          <div class="input-row"><input id="referralLink" type="url" inputmode="url" placeholder="https://r.navi.com/your-link" aria-describedby="linkHelp" /><button class="save-btn" id="saveLink" type="button">Save link</button></div>
+          <p class="form-help" id="linkHelp">Agar referral link nahi hai, official download link use karke Navi app ke Refer & Earn section se apna link lein.</p>
+          <div class="share-tools"><button class="tool-btn" id="copyLink" type="button">Copy link</button><button class="tool-btn" id="whatsapp" type="button">WhatsApp</button><button class="tool-btn" id="nativeShare" type="button">Share</button></div>
+          <div class="use-link" id="savedLink">Abhi official Google Play download link ready hai.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading"><span class="kicker">Why people use Navi</span><h2>Daily money tasks, one app mein.</h2><p>Features aur availability user, location aur Navi ke current product/offer terms ke hisaab se vary kar sakte hain.</p></div>
+        <div class="features">
+          <article class="feature"><div class="feature-icon">↗</div><h3>UPI payments</h3><p>QR scan, online payments aur money transfer jaise everyday use cases ke liye.</p></article>
+          <article class="feature"><div class="feature-icon">▣</div><h3>Recharge & bills</h3><p>Mobile recharge aur selected bill payments ko ek hi place se manage karein.</p></article>
+          <article class="feature"><div class="feature-icon">✦</div><h3>Rewards & offers</h3><p>Eligible transactions ya campaigns par available offers ko app mein check karein.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container">
+        <div class="section-heading"><span class="kicker">Important to know</span><h2>Common questions</h2></div>
+        <div class="faq-list">
+          <details open><summary>Reward kitna milega?</summary><p>Fixed amount yahan promise nahi kiya gaya hai. Reward, cashback, limits aur eligibility current Navi offer mein dikhte hain aur time ke saath badal sakte hain.</p></details>
+          <details><summary>Reward kab milega?</summary><p>Qualifying action aur verification complete hone ke baad Navi ke terms ke hisaab se status update hota hai. Exact timeline app mein check karein.</p></details>
+          <details><summary>Referral link zaroori hai?</summary><p>Attribution ke liye friend ko aapke eligible referral link se start karna chahiye. Best result ke liye invite link se hi app open/install karayein.</p></details>
+          <details><summary>Kya OTP ya UPI PIN dena hai?</summary><p>Nahi. OTP, UPI PIN, card PIN ya password kisi ke saath share na karein. Payment receive karne ke liye UPI PIN ki zaroorat nahi hoti.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <a class="brand" href="#top"><img src="assets/navi-logo.png" alt="Navi logo" /> Navi Refer & Earn</a>
+      <p class="legal">Yeh independent referral landing page hai; Navi Limited ki official website nahi. Navi app, referral rewards, cashback, eligibility, payout aur terms Navi ke control mein hain aur badal sakte hain. Start karne se pehle app mein latest offer check karein. Kabhi bhi OTP, UPI PIN ya password share na karein.</p>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const officialLink = 'https://play.google.com/store/apps/details?id=com.naviapp';
+    const input = document.getElementById('referralLink');
+    const savedLink = document.getElementById('savedLink');
+    const toast = document.getElementById('toast');
+    let activeLink = localStorage.getItem('naviReferralLink') || officialLink;
+    input.value = localStorage.getItem('naviReferralLink') || '';
+    const showToast = (message) => { toast.textContent = message; toast.classList.add('show'); clearTimeout(window.toastTimer); window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800); };
+    const renderLink = () => { savedLink.textContent = activeLink === officialLink ? 'Official Google Play download link active hai.' : 'Saved referral link: ' + activeLink; };
+    const getLink = () => activeLink || officialLink;
+    document.getElementById('saveLink').addEventListener('click', () => {
+      const value = input.value.trim();
+      if (value && !/^https?:\/\//i.test(value)) { showToast('Please valid https:// link paste karein.'); input.focus(); return; }
+      activeLink = value || officialLink;
+      if (value) localStorage.setItem('naviReferralLink', value); else localStorage.removeItem('naviReferralLink');
+      renderLink(); showToast(value ? 'Referral link save ho gaya.' : 'Official download link active hai.');
+    });
+    document.getElementById('copyLink').addEventListener('click', async () => { try { await navigator.clipboard.writeText(getLink()); showToast('Link copy ho gaya.'); } catch { showToast('Link copy nahi hua—manually select karke copy karein.'); } });
+    document.getElementById('whatsapp').addEventListener('click', () => { const text = encodeURIComponent('Navi app yahan se download karo: ' + getLink()); window.open('https://wa.me/?text=' + text, '_blank', 'noopener'); });
+    document.getElementById('nativeShare').addEventListener('click', async () => { if (navigator.share) { try { await navigator.share({ title: 'Navi app', text: 'Navi app yahan se download karo:', url: getLink() }); } catch {} } else { try { await navigator.clipboard.writeText(getLink()); showToast('Sharing available nahi hai—link copy ho gaya.'); } catch { showToast('Link: ' + getLink()); } } });
+    renderLink();
+  </script>
+</body>
+</html>
