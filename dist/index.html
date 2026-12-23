@@ -323,6 +323,7 @@
     const saveLink = () => { const value = linkInput.value.trim(); if (value && !/^https?:\/\//i.test(value)) { showToast('Please enter a valid https:// referral link.'); return; } if (value) localStorage.setItem('naviReferralLink', value); else { linkInput.value = defaultReferralLink; localStorage.removeItem('naviReferralLink'); } showToast('Referral link saved.'); };
     const copyLink = async () => { try { await navigator.clipboard.writeText(getLink()); showToast('Referral link copied.'); } catch { showToast('Copy is unavailable — copy the link manually.'); } };
     const shareLink = async () => { const url = getLink(); if (navigator.share) { try { await navigator.share({title:'Navi Refer & Earn',text:'Download the Navi app here:',url}); } catch {} } else { window.open('https://wa.me/?text=' + encodeURIComponent('Download the Navi app here: ' + url), '_blank', 'noopener'); } };
+    document.querySelectorAll('.share-icon').forEach((icon) => icon.addEventListener('click', (event) => { event.preventDefault(); shareLink(); }));
     document.getElementById('saveLink').addEventListener('click', saveLink);
     document.getElementById('copyButton').addEventListener('click', copyLink);
     document.getElementById('shareButton').addEventListener('click', shareLink);
