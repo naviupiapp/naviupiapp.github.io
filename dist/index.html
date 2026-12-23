@@ -313,7 +313,7 @@
     document.getElementById('copyButton').addEventListener('click', copyLink);
     document.getElementById('shareButton').addEventListener('click', shareLink);
     document.getElementById('bottomShare').addEventListener('click', shareLink);
-    document.getElementById('cashButton').addEventListener('click', () => showToast('Check cash eligibility in the official Navi app.'));
+    document.getElementById('cashButton').addEventListener('click', () => { window.location.href = getLink(); });
     document.getElementById('knowMore').addEventListener('click', () => document.getElementById('terms').scrollIntoView({behavior:'smooth'}));
   </script>
 </body>
